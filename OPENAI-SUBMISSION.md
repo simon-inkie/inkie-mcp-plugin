@@ -16,7 +16,7 @@ EVALS.md describe Claude and are not OpenAI submission instructions or test evid
 
 ## Completed preparation
 
-- Root Agent Plugins 1.0 manifest (`plugin.json`) and portable Streamable HTTP MCP configuration (`mcp.json`).
+- Root Agent Plugins 1.0 manifest (`plugin.json`) and portable Streamable HTTP MCP configuration (`mcp.json`). OAuth declares Dynamic Client Registration and the authorization, token and registration endpoints from production discovery.
 - Listing, review prompts, five positive and three negative cases, commerce declaration, release notes, and country targeting embedded in `plugin.json`.
 - Existing 1024 x 1024 PNG branding reused in `assets/icon.png`.
 - Skill (`skills/inkie-marketing/SKILL.md`) uses host-neutral upload guidance rather than assuming Claude shell access.
@@ -24,15 +24,16 @@ EVALS.md describe Claude and are not OpenAI submission instructions or test evid
 - Video polling contract aligned across docs and skill: poll with `uploadId`, attach with `clientImageId` (11 November 2026).
 - Live auth and endpoint checks (11 November 2026): OAuth discovery passes on prod, ChatGPT connect/reconnect verified on dev, unauthenticated POST to `/api/mcp` returns 401 with `Bearer` `WWW-Authenticate`, and creation returns `approval_required` before publishing.
 - Live `tools/list` on prod returns 24 tools, all with boolean `readOnlyHint`, `destructiveHint`, and `openWorldHint` (none missing). **Open flag:** `openWorldHint` is currently `false` on all 24 tools; decide whether to flip to `true` on external-publishing tools in `inkie-app-v2` before submitting.
-- Draft ZIP built and structurally verified on 9 December 2026 (5 allowlisted files, no Claude manifests, mocks, Git, credentials, or private app bindings; only expected gap is `demo_recording_url`).
+- Draft ZIP rebuilt and checked on 9 December 2026. The listing's four URLs were checked, and the six tools named in review expectations appeared in the production public manifest. The five-file archive passed inventory, checksum, icon and skill frontmatter checks.
+- The published Agent Plugins 1.0 schema validates `plugin.json` and the base MCP transport. The generic MCP schema does not allow per-server extensions, so the required OpenAI auth block was checked separately against the OpenAI submission rules and production discovery. Portal validation remains pending.
 
 ## Outstanding preparation
 
-1. Upload the draft ZIP to `https://platform.openai.com/plugins`, serve the domain verification token at `https://app.inkie.ink/.well-known/openai-apps-challenge`, and resolve any automated portal scan findings.
-2. Decide on `openWorldHint` (`false` vs `true` for tools that publish to external social/blog channels; app-side change if flipped).
-3. Run all eight embedded review cases live against the dedicated fictional test workspace (November 2099 fixtures) and confirm deployed video size/format limits.
-4. Record and host the 3–5 min demo walkthrough below, add `demo_recording_url` to `plugin.json`, and rebuild the final ZIP.
-5. Add reviewer credentials in the portal's private fields (never in Git or the ZIP). If using email-code or magic-link login, invite `mcp-review@theaicompany.org` to the dedicated test workspace.
+1. Confirm reviewer access to a dedicated workspace with fictional November 2099 fixtures. Run all eight embedded cases and confirm deployed video size and format limits. Case status: not run in this preparation pass.
+2. Record and host the 3–5 min demo walkthrough below, add the verified `demo_recording_url` to `plugin.json`, and rebuild the final ZIP.
+3. Review `openWorldHint` against the actual MCP tool boundaries, including reads from external sources and any effects across connected services. Correct inaccurate annotations in the server if needed.
+4. Upload the draft ZIP in the Inkie organisation at `https://platform.openai.com/plugins`. Serve the exact plain-text token at the challenge URL shown by the portal. Connect OAuth and resolve the metadata, skill and MCP scan findings.
+5. Add the test login URL, workspace and sign-in instructions in the portal's private reviewer fields (never in Git or the ZIP). If using email-code or magic-link login, invite `mcp-review@theaicompany.org` to the dedicated test workspace. The authorised developer completes the attestations.
 
 ## Verified public material
 

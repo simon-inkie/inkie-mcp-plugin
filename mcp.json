@@ -9,7 +9,9 @@
           "auth": {
             "type": "oauth",
             "authorizationUrl": "https://app.inkie.ink/authorize",
-            "tokenUrl": "https://app.inkie.ink/token"
+            "tokenUrl": "https://app.inkie.ink/token",
+            "registrationUrl": "https://app.inkie.ink/register",
+            "client": { "mode": "dcr" }
           }
         }
       }
