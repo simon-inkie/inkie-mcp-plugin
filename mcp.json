@@ -7,7 +7,9 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "oauth"
+            "type": "oauth",
+            "authorizationUrl": "https://app.inkie.ink/authorize",
+            "tokenUrl": "https://app.inkie.ink/token"
           }
         }
       }
