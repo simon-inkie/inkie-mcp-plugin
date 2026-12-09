@@ -1,6 +1,6 @@
 # Inkie OpenAI submission preparation
 
-Status: DRAFT — not ready for submission. No upload, submission or publication performed.
+Updated: 9 December 2026. Status: DRAFT (business verification approved; demo recording, live review cases, and portal checks still pending). No upload, submission or publication performed yet.
 
 This branch adds the portable OpenAI package without replacing the Claude package.
 Use root plugin.json, mcp.json, assets/ and skills/. The existing SUBMISSION.md and
@@ -8,46 +8,42 @@ EVALS.md describe Claude and are not OpenAI submission instructions or test evid
 
 ## Confirmed publisher choices
 
-- Intended publisher: Inkie; verification pending. simon@inkie.ink is a contact, not a verified business identity.
+- Intended publisher: Inkie. **Business verification Approved** in OpenAI organisation `Inkie` (`org-Mwfu7YeJmp2x2qGzkH6x9Pu5`), confirmed 9 December 2026.
 - All available countries: publication.countries is deliberately [].
 - Paid Inkie subscription, 14-day free trial, checkout inside Inkie.
 - Proposed listing: Inkie / Plan and create marketing / Business & Operations.
 - Optional dark icons and brand colours omitted; may be added if desired.
 
-## Package changes
+## Completed preparation
 
-Root Agent Plugins 1.0 manifest and portable Streamable HTTP MCP configuration.
-Listing, review prompts, five positive and three negative cases, commerce declaration,
-release notes and country targeting are embedded in plugin.json.
-Existing 1024 x 1024 PNG branding is reused in assets/icon.png.
-The skill uses host-neutral upload guidance rather than assuming Claude shell access.
-The public archive excludes Claude compatibility manifests, mocks, Git, credentials
-and old submission documents. No private app bindings are included.
+- Root Agent Plugins 1.0 manifest (`plugin.json`) and portable Streamable HTTP MCP configuration (`mcp.json`).
+- Listing, review prompts, five positive and three negative cases, commerce declaration, release notes, and country targeting embedded in `plugin.json`.
+- Existing 1024 x 1024 PNG branding reused in `assets/icon.png`.
+- Skill (`skills/inkie-marketing/SKILL.md`) uses host-neutral upload guidance rather than assuming Claude shell access.
+- Public support page `https://www.inkie.ink/contact` verified live (200 in ~1 s, no login) and added to `extensions.com.openai.interface.supportURL` (11 November 2026).
+- Video polling contract aligned across docs and skill: poll with `uploadId`, attach with `clientImageId` (11 November 2026).
+- Live auth and endpoint checks (11 November 2026): OAuth discovery passes on prod, ChatGPT connect/reconnect verified on dev, unauthenticated POST to `/api/mcp` returns 401 with `Bearer` `WWW-Authenticate`, and creation returns `approval_required` before publishing.
+- Live `tools/list` on prod returns 24 tools, all with boolean `readOnlyHint`, `destructiveHint`, and `openWorldHint` (none missing). **Open flag:** `openWorldHint` is currently `false` on all 24 tools; decide whether to flip to `true` on external-publishing tools in `inkie-app-v2` before submitting.
+- Draft ZIP built and structurally verified on 9 December 2026 (5 allowlisted files, no Claude manifests, mocks, Git, credentials, or private app bindings; only expected gap is `demo_recording_url`).
 
 ## Outstanding preparation
 
-1. Verify the publisher identity in the intended OpenAI organization.
-2. Supply/verify a public support page. https://www.inkie.ink/contact timed out twice
-   in the web reader; it is intentionally absent from the manifest pending verification.
-3. Review listing and cases for intended behaviour. All eight cases are NOT RUN.
-   Dedicated fictional test account and November 2099 fixtures are described in cases.
-4. Verify OAuth sign-in and deployed tools/list annotations. Mock schemas include
-   readOnlyHint, destructiveHint and openWorldHint; they do not establish live correctness.
-   No live writes or production-account tests have been performed.
-5. Record and host an actual demo; demo_recording_url is absent until verified.
-6. Prepare secure reviewer access in the portal, never in the ZIP. If using email-code
-   or magic-link login, invite mcp-review@theaicompany.org to the dedicated test workspace.
+1. Upload the draft ZIP to `https://platform.openai.com/plugins`, serve the domain verification token at `https://app.inkie.ink/.well-known/openai-apps-challenge`, and resolve any automated portal scan findings.
+2. Decide on `openWorldHint` (`false` vs `true` for tools that publish to external social/blog channels; app-side change if flipped).
+3. Run all eight embedded review cases live against the dedicated fictional test workspace (November 2099 fixtures) and confirm deployed video size/format limits.
+4. Record and host the 3–5 min demo walkthrough below, add `demo_recording_url` to `plugin.json`, and rebuild the final ZIP.
+5. Add reviewer credentials in the portal's private fields (never in Git or the ZIP). If using email-code or magic-link login, invite `mcp-review@theaicompany.org` to the dedicated test workspace.
 
 ## Verified public material
 
 Website/docs: https://app.inkie.ink/docs/mcp identifies endpoint and Streamable HTTP/OAuth.
+Support: https://www.inkie.ink/contact verified live (200, no login) and wired into `supportURL`.
 Privacy: https://www.inkie.ink/privacy-policy includes ChatGPT/Claude processing,
 service providers, retention, deletion and contact details.
 Terms: https://www.inkie.ink/terms-and-conditions applies to the website and services.
 Do not use /app-terms: it is expressly for the Wix connector.
 Checks were performed on 11 November 2026. Policy accuracy remains the publisher's responsibility.
-The docs' video polling identifier conflicts with this skill (clientImageId vs uploadId);
-verify the deployed endpoint contract before recording that workflow.
+The video polling identifier mismatch (`clientImageId` vs `uploadId`) was resolved on 11 November 2026: both docs and skill now specify polling with `uploadId` and attaching with `clientImageId`.
 
 ## Demo walkthrough (recording still required)
 

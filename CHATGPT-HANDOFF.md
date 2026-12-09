@@ -1,6 +1,6 @@
 # ChatGPT plugin handoff and checklist
 
-Updated: 11 November 2026. Working branch: `chatgpt-submission`.
+Updated: 9 December 2026. Working branch: `chatgpt-submission`.
 
 Goal: prepare Inkie's existing MCP service and plugin for public OpenAI submission.
 No upload, review submission or publication has been performed. Treat the package as a draft.
@@ -27,9 +27,7 @@ Claude submission guide or mocks into the public OpenAI archive.
 
 ## Publisher and listing
 
-- [ ] Business verification approved in the intended OpenAI organization. Simon has started
-  this and expects a wait of several days. Publisher name must match the verified identity;
-  `simon@inkie.ink` is a contact, not an identity verification substitute.
+- [x] Business verification approved in the intended OpenAI organization. (Done 9 Dec 2026: confirmed Approved for `Inkie`, `org-Mwfu7YeJmp2x2qGzkH6x9Pu5`.)
 - [ ] Confirm listing copy and category (`Business & Operations`) describe the deployed service.
 - [x] Verify https://www.inkie.ink/contact publicly loads without login and offers a working (Done 11 Nov: returned 200 in about 1 s, no login.)
   support email/form. It timed out twice during preparation; do not assume it is broken.
